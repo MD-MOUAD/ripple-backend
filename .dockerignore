@@ -1,0 +1,32 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencies and package caches
+node_modules/
+.npm/
+.pnpm-store/
+
+# Build output and tooling caches
+dist/
+build/
+.vite/
+.cache/
+.eslintcache
+
+# Tests and runtime files
+coverage/
+.nyc_output/
+logs/
+*.log
+*.pid
+
+# Operating system files
+.DS_Store
+Thumbs.db
+.vercel/
