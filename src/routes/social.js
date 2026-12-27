@@ -277,6 +277,13 @@ export function social(io) {
       })),
     )
   })
+  router.get('/posts/:id/likes', async (req, res) => {
+    if (!id.safeParse(req.params.id).success) return invalid(res)
+    const post = await Post.findById(req.params.id).select('author likes')
+    if (!post || !(await allowed(req.uid, post.author))) return missing(res)
+    await post.populate('likes', fields)
+    res.json(post.likes.reverse())
+  })
   router.get('/posts/:id/image', async (req, res) => {
     if (!id.safeParse(req.params.id).success) return invalid(res)
     const post = await Post.findById(req.params.id).select('author +image')
